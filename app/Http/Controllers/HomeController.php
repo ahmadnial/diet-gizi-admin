@@ -99,7 +99,7 @@ class HomeController extends Controller
 
     public function dash()
     {
-        $getval = getDiet::select('*')
+        $getval = diet::select('*')
             ->where('isPulang', '=', '0')
             ->get();
         return view('pages.dashboard.index', ['getval' => $getval]);

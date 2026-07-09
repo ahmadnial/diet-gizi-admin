@@ -10,7 +10,6 @@ use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Auth\Events\Validated;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
-
 class ProsesController extends Controller
 {
     /**
@@ -18,7 +17,6 @@ class ProsesController extends Controller
      */
     public function addDiet(Request $request)
     {
-
         $request->validate([
             'bed' => 'required',
             'nama' => 'required',
@@ -68,15 +66,14 @@ class ProsesController extends Controller
         ]);
         // dd($request);
 
-        $data2 = updateDiet::where('pasienID', $request->PasienID)
-            ->update([
-                'diet_pagi' => $request->diet_pagi,
-                'diet_pagi_konsistensi' => $request->diet_pagi_konsistensi,
-                'diet_siang' => $request->diet_siang,
-                'diet_siang_konsistensi' => $request->diet_siang_konsistensi,
-                'diet_sore' => $request->diet_sore,
-                'diet_sore_konsistensi' => $request->diet_sore_konsistensi,
-            ]);
+        $data2 = updateDiet::where('pasienID', $request->PasienID)->update([
+            'diet_pagi' => $request->diet_pagi,
+            'diet_pagi_konsistensi' => $request->diet_pagi_konsistensi,
+            'diet_siang' => $request->diet_siang,
+            'diet_siang_konsistensi' => $request->diet_siang_konsistensi,
+            'diet_sore' => $request->diet_sore,
+            'diet_sore_konsistensi' => $request->diet_sore_konsistensi,
+        ]);
 
         if ($data2) {
             toast('Data Berhasil Terupdate', 'success')->autoClose(6000);
@@ -87,14 +84,12 @@ class ProsesController extends Controller
         }
     }
 
-
     public function pulang(Request $request, $PasienID)
     {
         // dd($request);
-        $data3 = isPulang::where('pasienID', $PasienID)
-            ->update([
-                'isPulang' => $request->isPulang
-            ]);
+        $data3 = isPulang::where('pasienID', $PasienID)->update([
+            'isPulang' => $request->isPulang,
+        ]);
 
         if ($data3) {
             toast('Berhasil! Pasien Bali Muleh', 'success')->autoClose(5000);
@@ -105,11 +100,56 @@ class ProsesController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function cetakSemuaDiet($regID)
     {
-        //
+        // Ambil data gizi spesifik kunjungan pasien
+        $diet = diet::where('regID', $regID)->firstOrFail();
+
+        $tiketCetak = [];
+
+        // Cek jika diet pagi diisi
+        if (!empty($diet->diet_pagi)) {
+            $tiketCetak[] = [
+                'bed' => $diet->bed,
+                'nama' => $diet->nama,
+                'pasienID' => $diet->pasienID,
+                'regID' => $diet->regID,
+                'DPJP' => $diet->DPJP,
+                'waktu' => 'PAGI',
+                'jenis' => $diet->diet_pagi,
+                'konsistensi' => $diet->diet_pagi_konsistensi,
+            ];
+        }
+
+        // Cek jika diet siang diisi
+        if (!empty($diet->diet_siang)) {
+            $tiketCetak[] = [
+                'bed' => $diet->bed,
+                'nama' => $diet->nama,
+                'pasienID' => $diet->pasienID,
+                'regID' => $diet->regID,
+                'DPJP' => $diet->DPJP,
+                'waktu' => 'SIANG',
+                'jenis' => $diet->diet_siang,
+                'konsistensi' => $diet->diet_siang_konsistensi,
+            ];
+        }
+
+        // Cek jika diet sore diisi
+        if (!empty($diet->diet_sore)) {
+            $tiketCetak[] = [
+                'bed' => $diet->bed,
+                'nama' => $diet->nama,
+                'pasienID' => $diet->pasienID,
+                'regID' => $diet->regID,
+                'DPJP' => $diet->DPJP,
+                'waktu' => 'SORE/MALAM',
+                'jenis' => $diet->diet_sore,
+                'konsistensi' => $diet->diet_sore_konsistensi,
+            ];
+        }
+
+        // Kirim $tiketCetak sebagai variabel 'val' agar klop dengan @foreach ($val as $item) di Blade kamu
+        return view('pages.diet.cetak_tiket', ['val' => $tiketCetak]);
     }
 }
