@@ -84,10 +84,10 @@ class ProsesController extends Controller
         }
     }
 
-    public function pulang(Request $request, $PasienID)
+    public function pulang(Request $request, $regID)
     {
         // dd($request);
-        $data3 = isPulang::where('pasienID', $PasienID)->update([
+        $data3 = isPulang::where('regID', $regID)->update([
             'isPulang' => $request->isPulang,
         ]);
 

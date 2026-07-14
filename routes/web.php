@@ -37,7 +37,7 @@ Route::get('/rekap-pulang', [HomeController::class, 'pulang']);
 Route::get('/cetakPagi/{id}', [HomeController::class, 'cetakPagi']);
 Route::get('/cetakSiang/{id}', [HomeController::class, 'cetakSiang']);
 Route::get('/cetakSore/{id}', [HomeController::class, 'cetakSore']);
-Route::post('/isPulang/{PasienID}', [ProsesController::class, 'pulang']);
+Route::post('/isPulang/{regID}', [ProsesController::class, 'pulang']);
 //End Amdin Gizi
 
 Route::get('/cetak-semua-diet/{regID}', [ProsesController::class, 'cetakSemuaDiet']);

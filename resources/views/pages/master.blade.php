@@ -429,7 +429,7 @@
 <script src="{{ asset('src/plugins/morris/morris.min.js') }}"></script>
 <!-- Sparkline -->
 <script src="{{ asset('src/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
-<script src="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css"></script>
+{{-- <script src="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css"></script> --}}
 <script src="{{ asset('src/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <!-- jvectormap -->
 <script src="{{ asset('src/plugins/jvectormap/jquery-jvectormap-1.2.2.min.js') }}"></script>
