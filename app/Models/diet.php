@@ -12,6 +12,6 @@ class diet extends Model
     protected $table = 'diet-gizi';
 
     protected $fillable = [
-        'regID','bed', 'nama', 'pasienID', 'DPJP', 'diet_pagi', 'diet_pagi_konsistensi', 'diet_siang', 'diet_siang_konsistensi', 'diet_sore', 'diet_sore_konsistensi'
+        'regID', 'bed', 'nama', 'pasienID', 'DPJP', 'diet_pagi', 'diet_pagi_konsistensi', 'diet_siang', 'diet_siang_konsistensi', 'diet_sore', 'diet_sore_konsistensi', 'isPulang'
     ];
 }

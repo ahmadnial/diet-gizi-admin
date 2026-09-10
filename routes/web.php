@@ -23,21 +23,26 @@ Route::get('/tulip', [HomeController::class, 'tulip']);
 Route::get('/lili', [HomeController::class, 'lili']);
 Route::get('/isolasi', [HomeController::class, 'isolasi']);
 Route::get('/perinatal', [HomeController::class, 'perinatal']);
+Route::get('/anyelir', [HomeController::class, 'anyelir']);
+Route::get('/teratai', [HomeController::class, 'teratai']);
+Route::get('/hcu', [HomeController::class, 'hcu']);
+Route::get('/ward/{layananID}', [HomeController::class, 'ward'])->name('ward.show');
 Route::get('/getDiet', [HomeController::class, 'getLabel']);
 // End User Perawat
 
 // User Perawat POST & PUT
 Route::post('/addDiet', [ProsesController::class, 'addDiet'])->name('plus');
-Route::put('/viewedit/{PasienID}', [ProsesController::class, 'update'])->name('viewedit');
+Route::put('/viewedit/{id?}', [ProsesController::class, 'update'])->name('viewedit');
+Route::post('/viewedit/{id?}', [ProsesController::class, 'update']);
 // End User Perawat POST & PUT
 
 //Admin Gizi
-Route::get('/dashboard', [HomeController::class, 'dash']);
-Route::get('/rekap-pulang', [HomeController::class, 'pulang']);
+Route::get('/dashboard', [HomeController::class, 'dash'])->name('dashboard');
+Route::get('/rekap-pulang', [HomeController::class, 'pulang'])->name('rekap.pulang');
 Route::get('/cetakPagi/{id}', [HomeController::class, 'cetakPagi']);
 Route::get('/cetakSiang/{id}', [HomeController::class, 'cetakSiang']);
 Route::get('/cetakSore/{id}', [HomeController::class, 'cetakSore']);
 Route::post('/isPulang/{regID}', [ProsesController::class, 'pulang']);
 //End Amdin Gizi
 
-Route::get('/cetak-semua-diet/{regID}', [ProsesController::class, 'cetakSemuaDiet']);
+Route::get('/cetak-semua-diet/{regID}', [ProsesController::class, 'cetakSemuaDiet'])->name('cetak.semua');

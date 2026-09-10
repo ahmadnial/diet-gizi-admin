@@ -18,25 +18,35 @@ class ProsesController extends Controller
     public function addDiet(Request $request)
     {
         $request->validate([
+            'regID' => 'required',
             'bed' => 'required',
             'nama' => 'required',
             'pasienID' => 'required',
             'DPJP' => 'required',
-            'diet_pagi' => 'required',
-            'diet_pagi_konsistensi' => 'required',
-            'diet_siang' => 'required',
-            'diet_siang_konsistensi' => 'required',
-            'diet_sore' => 'required',
-            'diet_sore_konsistensi' => 'required',
         ]);
-        // dd($request);
-        $data = diet::create($request->all());
 
-        if ($data->save()) {
-            toast('Berhasil Tersimpan', 'success')->autoClose(5000);
+        $data = diet::updateOrCreate(
+            ['regID' => $request->regID],
+            [
+                'bed' => $request->bed,
+                'nama' => $request->nama,
+                'pasienID' => $request->pasienID,
+                'DPJP' => $request->DPJP,
+                'diet_pagi' => $request->diet_pagi ?? '',
+                'diet_pagi_konsistensi' => $request->diet_pagi_konsistensi ?? '',
+                'diet_siang' => $request->diet_siang ?? '',
+                'diet_siang_konsistensi' => $request->diet_siang_konsistensi ?? '',
+                'diet_sore' => $request->diet_sore ?? '',
+                'diet_sore_konsistensi' => $request->diet_sore_konsistensi ?? '',
+                'isPulang' => 0,
+            ]
+        );
+
+        if ($data) {
+            toast('Order Diet Berhasil Disimpan', 'success')->autoClose(5000);
             return back();
         } else {
-            toast('Gagal Tersimpan!', 'error')->autoClose(5000);
+            toast('Gagal Menyimpan Order Diet!', 'error')->autoClose(5000);
             return back();
         }
     }
@@ -53,35 +63,36 @@ class ProsesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request)
+    public function update(Request $request, $id = null)
     {
-        // $PasienID = updateDiet::find($PasienID);
-        $request->validate([
-            'diet_pagi' => 'required',
-            'diet_pagi_konsistensi' => 'required',
-            'diet_siang' => 'required',
-            'diet_siang_konsistensi' => 'required',
-            'diet_sore' => 'required',
-            'diet_sore_konsistensi' => 'required',
-        ]);
-        // dd($request);
+        $targetId = $id ?? $request->regID ?? $request->PasienID;
 
-        $data2 = updateDiet::where('pasienID', $request->PasienID)->update([
-            'diet_pagi' => $request->diet_pagi,
-            'diet_pagi_konsistensi' => $request->diet_pagi_konsistensi,
-            'diet_siang' => $request->diet_siang,
-            'diet_siang_konsistensi' => $request->diet_siang_konsistensi,
-            'diet_sore' => $request->diet_sore,
-            'diet_sore_konsistensi' => $request->diet_sore_konsistensi,
-        ]);
+        $query = diet::where('regID', $targetId)
+            ->orWhere('pasienID', $targetId);
 
-        if ($data2) {
-            toast('Data Berhasil Terupdate', 'success')->autoClose(6000);
-            return back();
-        } else {
-            toast('Gagal!', 'error')->autoClose(7000);
+        if (is_numeric($targetId)) {
+            $query->orWhere('id', (int) $targetId);
+        }
+
+        $diet = $query->first();
+
+        if ($diet) {
+            $diet->update([
+                'diet_pagi' => $request->diet_pagi ?? '',
+                'diet_pagi_konsistensi' => $request->diet_pagi_konsistensi ?? '',
+                'diet_siang' => $request->diet_siang ?? '',
+                'diet_siang_konsistensi' => $request->diet_siang_konsistensi ?? '',
+                'diet_sore' => $request->diet_sore ?? '',
+                'diet_sore_konsistensi' => $request->diet_sore_konsistensi ?? '',
+                'bed' => $request->bed ?? $diet->bed,
+            ]);
+
+            toast('Data Diet Berhasil Diperbarui', 'success')->autoClose(5000);
             return back();
         }
+
+        toast('Data Diet Tidak Ditemukan!', 'error')->autoClose(5000);
+        return back();
     }
 
     public function pulang(Request $request, $regID)

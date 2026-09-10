@@ -162,11 +162,11 @@
                     <td class="titik-dua">:</td>
                     <td>{{ substr($item['pasienID'], -6) }}</td>
                 </tr>
-                {{-- <tr>
-                    <td class="label">TGL. LAHIR</td>
+                <tr>
+                    <td class="label">WAKTU</td>
                     <td class="titik-dua">:</td>
-                    <td>{{ $tglLahirCetak }}</td>
-                </tr> --}}
+                    <td><span style="background: #000; color: #fff; padding: 1px 6px; font-weight: bold; border-radius: 2px;">{{ $item['waktu'] ?? '-' }}</span></td>
+                </tr>
             </table>
 
             <div class="garis-putus"></div>

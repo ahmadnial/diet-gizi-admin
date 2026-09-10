@@ -1,0 +1,1009 @@
+/* ==========================================================================
+   DIET GIZI MODERN CARD & DASHBOARD STYLES
+   Inspirasi: Sistem EMR Ranap RS Nur Rohmah
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-green: #5ea378;
+    --primary-green-dark: #4c8a64;
+    --accent-blue: #2563eb;
+    --accent-teal: #0d9488;
+    --accent-red: #dc2626;
+    --accent-orange: #f59e0b;
+    --bg-card: #ffffff;
+    --border-card: #e2e8f0;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --radius-card: 10px;
+    --shadow-soft: 0 2px 8px -2px rgba(0, 0, 0, 0.05), 0 1px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 8px 16px -4px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+
+body, .content-wrapper, .modal {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* ==========================================================================
+   METRIC STATS WIDGETS
+   ========================================================================== */
+.stats-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-widget {
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    padding: 16px 20px;
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-widget .stat-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.stat-widget .stat-info span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-widget .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.stat-widget.widget-occupied .stat-icon { background: #ecfdf5; color: #059669; }
+.stat-widget.widget-diet-ready .stat-icon { background: #f0fdf4; color: #16a34a; }
+.stat-widget.widget-diet-pending .stat-icon { background: #fffbeb; color: #d97706; }
+.stat-widget.widget-vacant .stat-icon { background: #f8fafc; color: #64748b; }
+
+/* ==========================================================================
+   WARD HEADER & FILTER BAR
+   ========================================================================== */
+.ward-filter-bar {
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    padding: 12px 18px;
+    border: 1px solid var(--border-card);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ward-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ward-filter-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ward-filter-pill:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.ward-filter-pill.active {
+    background: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+}
+
+.ward-section-header {
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    padding: 12px 18px;
+    border: 1px solid var(--border-card);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 4px solid var(--primary-green);
+}
+
+.ward-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ward-title-group i {
+    font-size: 18px;
+    color: var(--primary-green);
+}
+
+.ward-title-group h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+
+.ward-summary-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-pill-vacant {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.badge-pill-occupied {
+    background: #ede9fe;
+    color: #6d28d9;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd6fe;
+}
+
+/* ==========================================================================
+   BED CARD GRID & ANATOMY (Sesuai Referensi Gambar)
+   ========================================================================== */
+/* ==========================================================================
+   BED CARD GRID & ANATOMY (Sesuai Referensi Gambar)
+   ========================================================================== */
+.diet-dashboard-container,
+.diet-ward-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.bed-grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tablet (>= 680px): 2 Kolom */
+@media (min-width: 680px) {
+    .bed-grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Standar Laptop / Desktop (1100px - 1599px): 3 Kolom presisi, tidak terpotong */
+@media (min-width: 1100px) {
+    .bed-grid-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Monitor Layar Lebar (>= 1600px): 4 Kolom */
+@media (min-width: 1600px) {
+    .bed-grid-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.bed-card-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.bed-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    min-height: 138px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bed-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: #cbd5e1;
+}
+
+/* Kolom Kiri: Banner Status Bed */
+.bed-card-left {
+    width: 92px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    text-align: center;
+}
+
+.bed-card.is-occupied .bed-card-left {
+    background: linear-gradient(180deg, #5ea378 0%, #4a8b63 100%);
+    color: #ffffff;
+}
+
+.bed-card.is-vacant .bed-card-left {
+    background: #f8fafc;
+    color: #64748b;
+    border-right: 1px solid #f1f5f9;
+}
+
+.bed-card-avatar {
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bed-card-avatar svg {
+    width: 36px;
+    height: 36px;
+}
+
+.bed-card-name {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    word-break: break-word;
+}
+
+.bed-card-los {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.95;
+    letter-spacing: 0.2px;
+}
+
+.bed-card-los b {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bed-card-vacant-badge {
+    font-size: 9px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #64748b;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Kolom Kanan: Info Pasien & Interaksi Diet */
+.bed-card-right {
+    flex: 1;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    min-width: 0; /* Cegah overflow flex child */
+    overflow: hidden;
+}
+
+.bed-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+    min-width: 0;
+}
+
+.patient-name {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+    flex: 1;
+    min-width: 0;
+}
+
+.patient-regid {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent-red);
+    flex-shrink: 0;
+    font-family: monospace;
+}
+
+.patient-meta-row {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meta-separator {
+    margin: 0 3px;
+    color: #cbd5e1;
+}
+
+.patient-insurance {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.patient-clinic-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 6px;
+    min-width: 0;
+}
+
+.patient-admit {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--accent-teal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.patient-dpjp {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Action Buttons */
+.bed-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding-top: 5px;
+    border-top: 1px dashed #f1f5f9;
+    min-width: 0;
+}
+
+.action-buttons-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.btn-diet-badge {
+    border: none;
+    border-radius: 14px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    white-space: nowrap;
+}
+
+.btn-diet-warning {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.btn-diet-warning:hover {
+    background: #d97706;
+}
+
+.btn-diet-success {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.btn-diet-success:hover {
+    background: #059669;
+}
+
+.meal-indicator-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.meal-pill {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.meal-pill.active {
+    background: #059669;
+    color: #ffffff;
+}
+
+.btn-action-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.btn-action-icon:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+    text-decoration: none;
+}
+
+.btn-action-icon.btn-print:hover {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-color: #bae6fd;
+}
+
+.btn-action-icon.btn-checkout:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* State Kosong (Vacant) */
+.vacant-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 12px 0;
+}
+
+.vacant-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.vacant-desc {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   MODAL MODERN STYLING
+   ========================================================================== */
+.modal-diet-modern .modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.bg-header-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+}
+
+.bg-header-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+}
+
+.patient-card-summary {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.patient-card-summary .summary-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.patient-card-summary .summary-meta {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.patient-card-summary .summary-dpjp {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    margin-top: 3px;
+}
+
+.meal-input-section {
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.meal-morning {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.meal-afternoon {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.meal-evening {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+}
+
+.meal-input-header {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   MODERN LIGHT HEADER & NAVBAR
+   ========================================================================== */
+.skin-blue .main-header .navbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.04);
+    min-height: 54px;
+}
+
+.skin-blue .main-header .logo {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    color: #0f172a !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    height: 54px;
+    line-height: 54px;
+    padding: 0 16px;
+    transition: all 0.2s ease;
+}
+
+.skin-blue .main-header .logo:hover {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+.skin-blue .main-header .logo .logo-mini {
+    font-weight: 800;
+    color: #059669;
+}
+
+.skin-blue .main-header .logo .brand-highlight {
+    color: #059669;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle {
+    color: #475569 !important;
+    height: 54px;
+    line-height: 54px;
+    padding: 0 18px;
+    transition: all 0.2s ease;
+}
+
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.navbar-modern-items {
+    display: flex;
+    align-items: center;
+    height: 54px;
+    padding-right: 15px;
+    margin: 0;
+}
+
+.nav-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+.status-pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.nav-info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-right: 14px;
+}
+
+.nav-action-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    padding: 7px 14px !important;
+    border-radius: 6px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    border: 1px solid #cbd5e1 !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-action-btn:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   MODERN LIGHT SIDEBAR
+   ========================================================================== */
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0;
+    box-shadow: 1px 0 6px rgba(0, 0, 0, 0.03);
+}
+
+.skin-blue .wrapper {
+    background: #f8fafc !important;
+}
+
+.sidebar-unit-card {
+    padding: 12px;
+    margin: 12px 10px 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.unit-avatar-box {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.unit-info-box {
+    line-height: 1.3;
+    overflow: hidden;
+}
+
+.unit-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.unit-sub {
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.skin-blue .sidebar-menu > li.header {
+    color: #94a3b8 !important;
+    background: transparent !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 16px 6px 16px;
+}
+
+.skin-blue .sidebar-menu > li > a {
+    margin: 4px 10px;
+    border-radius: 8px;
+    padding: 10px 14px !important;
+    color: #475569 !important;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: none !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skin-blue .sidebar-menu > li > a i {
+    font-size: 15px;
+    width: 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.skin-blue .sidebar-menu > li:hover > a {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.skin-blue .sidebar-menu > li:hover > a i {
+    color: #0f172a;
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+}
+
+.skin-blue .sidebar-menu > li.active > a i {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   SIDEBAR COLLAPSED (MINI) STATE FIXES
+   ========================================================================== */
+.sidebar-collapse .sidebar-unit-card,
+.sidebar-mini.sidebar-collapse .sidebar-unit-card {
+    display: none !important;
+}
+
+.sidebar-collapse .sidebar-menu > li.header,
+.sidebar-mini.sidebar-collapse .sidebar-menu > li.header {
+    display: none !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-sidebar {
+    width: 50px !important;
+    overflow: visible !important;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar {
+    overflow: visible !important;
+    padding-bottom: 20px;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar-menu > li {
+    position: relative !important;
+    width: 50px !important;
+    text-align: center;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+    margin: 6px 5px !important;
+    padding: 10px 0 !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+    gap: 0 !important;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar-menu > li > a i {
+    font-size: 16px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span {
+    display: none !important;
+}
+
+/* Modern floating flyout tooltip on collapsed hover */
+.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right) {
+    display: block !important;
+    position: absolute !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    left: 50px !important;
+    top: 6px !important;
+    margin-left: 6px !important;
+    padding: 8px 14px !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+    z-index: 1050 !important;
+    pointer-events: none;
+}
+
+.sidebar-collapse .main-header .logo {
+    width: 50px !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+
+.sidebar-collapse .main-header .logo .logo-mini {
+    display: block !important;
+    line-height: 54px;
+    font-size: 16px !important;
+}
+
+.sidebar-collapse .main-header .logo .logo-lg {
+    display: none !important;
+}
+
+
+/* ==========================================================================
+   MODERN FOOTER
+   ========================================================================== */
+.main-footer {
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 14px 24px !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.main-footer strong {
+    color: #1e293b;
+}
+
+.footer-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+/* Content Header Clean */
+.content-header {
+    padding: 16px 20px 0 20px !important;
+}
+
+.content-header > h1 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+}
+
+.content-header > h1 small {
+    font-size: 13px !important;
+    color: #64748b !important;
+    font-weight: 500 !important;
+}
+
