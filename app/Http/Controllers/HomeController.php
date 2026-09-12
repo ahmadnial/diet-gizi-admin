@@ -108,6 +108,7 @@ class HomeController extends Controller
     public function anyelir() { return $this->ward('RI001'); }
     public function teratai() { return $this->ward('RI005'); }
     public function hcu() { return $this->ward('RI007'); }
+    public function intensif() { return $this->ward('RI016'); }
 
     /**
      * Arsip Pasien Pulang (Dengan filter tanggal & pagination)

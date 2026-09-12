@@ -26,6 +26,7 @@ Route::get('/perinatal', [HomeController::class, 'perinatal']);
 Route::get('/anyelir', [HomeController::class, 'anyelir']);
 Route::get('/teratai', [HomeController::class, 'teratai']);
 Route::get('/hcu', [HomeController::class, 'hcu']);
+Route::get('/intensif', [HomeController::class, 'intensif']);
 Route::get('/ward/{layananID}', [HomeController::class, 'ward'])->name('ward.show');
 Route::get('/getDiet', [HomeController::class, 'getLabel']);
 // End User Perawat

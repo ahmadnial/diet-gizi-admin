@@ -22,6 +22,7 @@ class RanapApiService
         'RI001' => ['name' => 'ANYELIR', 'slug' => 'anyelir'],
         'RI005' => ['name' => 'TERATAI', 'slug' => 'teratai'],
         'RI007' => ['name' => 'HCU', 'slug' => 'hcu'],
+        'RI016' => ['name' => 'INTENSIF', 'slug' => 'intensif'],
     ];
 
     protected string $baseUrl = 'http://192.168.10.1:888/emr20-api/api/Antrian/GetDataRanap';
