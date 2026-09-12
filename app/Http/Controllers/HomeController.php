@@ -120,34 +120,101 @@ class HomeController extends Controller
         $tglAkhir = $request->query('tgl_akhir', now()->format('Y-m-d'));
         $search = trim($request->query('q', ''));
 
-        $query = diet::where('isPulang', 1);
+        $startDateTime = $tglAwal . ' 00:00:00';
+        $endDateTime = $tglAkhir . ' 23:59:59';
+
+        // 1. Base query data arsip pasien pulang (gabung dengan TA_REGISTRASI untuk akurasi tanggal masuk & keluar)
+        $query = DB::table('diet-gizi as dg')
+            ->leftJoin('TA_REGISTRASI as tr', 'dg.regID', '=', 'tr.FS_KD_REG')
+            ->where('dg.isPulang', 1);
 
         if (!empty($tglAwal)) {
-            $query->whereDate('updated_at', '>=', $tglAwal);
+            $query->where('dg.updated_at', '>=', $startDateTime);
         }
         if (!empty($tglAkhir)) {
-            $query->whereDate('updated_at', '<=', $tglAkhir);
+            $query->where('dg.updated_at', '<=', $endDateTime);
         }
 
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('pasienID', 'like', "%{$search}%")
-                  ->orWhere('regID', 'like', "%{$search}%")
-                  ->orWhere('bed', 'like', "%{$search}%")
-                  ->orWhere('DPJP', 'like', "%{$search}%");
+                $q->where('dg.nama', 'like', "%{$search}%")
+                  ->orWhere('dg.pasienID', 'like', "%{$search}%")
+                  ->orWhere('dg.regID', 'like', "%{$search}%")
+                  ->orWhere('dg.bed', 'like', "%{$search}%")
+                  ->orWhere('dg.DPJP', 'like', "%{$search}%");
             });
         }
 
-        $getval = $query->orderBy('updated_at', 'desc')
-            ->paginate(15)
-            ->withQueryString();
+        // 2. Hitung statistik agregat hunian & porsi makan (Kaidah PGRS Kemenkes)
+        $statsQuery = clone $query;
+        $stats = $statsQuery->selectRaw("
+            COUNT(*) as total_pasien,
+            COALESCE(SUM(CASE 
+                WHEN DATEDIFF(day, COALESCE(tr.FD_TGL_MASUK, CAST(dg.created_at AS date)), CASE WHEN tr.FD_TGL_KELUAR IS NOT NULL AND tr.FD_TGL_KELUAR != '3000-01-01' THEN tr.FD_TGL_KELUAR ELSE CAST(dg.updated_at AS date) END) <= 0 
+                THEN 1 
+                ELSE DATEDIFF(day, COALESCE(tr.FD_TGL_MASUK, CAST(dg.created_at AS date)), CASE WHEN tr.FD_TGL_KELUAR IS NOT NULL AND tr.FD_TGL_KELUAR != '3000-01-01' THEN tr.FD_TGL_KELUAR ELSE CAST(dg.updated_at AS date) END) 
+            END), 0) as total_hari_rawat,
+            SUM(CASE WHEN LOWER(CONCAT(dg.diet_pagi_konsistensi, ' ', dg.diet_siang_konsistensi, ' ', dg.diet_sore_konsistensi)) LIKE '%lunak%' OR LOWER(CONCAT(dg.diet_pagi_konsistensi, ' ', dg.diet_siang_konsistensi, ' ', dg.diet_sore_konsistensi)) LIKE '%bubur%' THEN 1 ELSE 0 END) as total_lunak,
+            SUM(CASE WHEN (LOWER(CONCAT(dg.diet_pagi_konsistensi, ' ', dg.diet_siang_konsistensi, ' ', dg.diet_sore_konsistensi)) LIKE '%biasa%' OR LOWER(CONCAT(dg.diet_pagi_konsistensi, ' ', dg.diet_siang_konsistensi, ' ', dg.diet_sore_konsistensi)) LIKE '%nasi%') AND LOWER(CONCAT(dg.diet_pagi_konsistensi, ' ', dg.diet_siang_konsistensi, ' ', dg.diet_sore_konsistensi)) NOT LIKE '%lunak%' THEN 1 ELSE 0 END) as total_biasa
+        ")->first();
+
+        $totalPasien = (int)($stats->total_pasien ?? 0);
+        $totalHariRawat = (int)($stats->total_hari_rawat ?? 0);
+        $totalLunak = (int)($stats->total_lunak ?? 0);
+        $totalBiasa = (int)($stats->total_biasa ?? 0);
+        $totalKhusus = max(0, $totalPasien - $totalLunak - $totalBiasa);
+
+        $hariPeriode = max(1, \Carbon\Carbon::parse($tglAwal)->diffInDays(\Carbon\Carbon::parse($tglAkhir)) + 1);
+        $avLos = $totalPasien > 0 ? round($totalHariRawat / $totalPasien, 1) : 0;
+        $dailyFeeding = round($totalHariRawat / $hariPeriode, 1);
+        $totalPorsi = $totalHariRawat * 3;
+
+        $giziMetrics = [
+            'totalPasien' => $totalPasien,
+            'totalHariRawat' => $totalHariRawat,
+            'avLos' => $avLos,
+            'totalPorsi' => $totalPorsi,
+            'porsiPagi' => $totalHariRawat,
+            'porsiSiang' => $totalHariRawat,
+            'porsiSore' => $totalHariRawat,
+            'hariPeriode' => $hariPeriode,
+            'dailyFeeding' => $dailyFeeding,
+            'totalLunak' => $totalLunak,
+            'totalBiasa' => $totalBiasa,
+            'totalKhusus' => $totalKhusus,
+            'persenLunak' => $totalPasien > 0 ? round(($totalLunak / $totalPasien) * 100, 1) : 0,
+            'persenBiasa' => $totalPasien > 0 ? round(($totalBiasa / $totalPasien) * 100, 1) : 0,
+            'persenKhusus' => $totalPasien > 0 ? round(($totalKhusus / $totalPasien) * 100, 1) : 0,
+        ];
+
+        // 3. Ambil data baris tabel terpaginasi (dengan kalkulasi LOS per pasien)
+        $getval = $query->select([
+            'dg.id', 'dg.regID', 'dg.nama', 'dg.bed', 'dg.pasienID', 'dg.DPJP',
+            'dg.diet_pagi', 'dg.diet_pagi_konsistensi',
+            'dg.diet_siang', 'dg.diet_siang_konsistensi',
+            'dg.diet_sore', 'dg.diet_sore_konsistensi',
+            'dg.created_at', 'dg.updated_at',
+            'tr.FD_TGL_MASUK', 'tr.FD_TGL_KELUAR'
+        ])
+        ->selectRaw("
+            COALESCE(tr.FD_TGL_MASUK, CAST(dg.created_at AS date)) as tgl_masuk,
+            CASE WHEN tr.FD_TGL_KELUAR IS NOT NULL AND tr.FD_TGL_KELUAR != '3000-01-01' THEN tr.FD_TGL_KELUAR ELSE CAST(dg.updated_at AS date) END as tgl_keluar,
+            CASE 
+                WHEN DATEDIFF(day, COALESCE(tr.FD_TGL_MASUK, CAST(dg.created_at AS date)), CASE WHEN tr.FD_TGL_KELUAR IS NOT NULL AND tr.FD_TGL_KELUAR != '3000-01-01' THEN tr.FD_TGL_KELUAR ELSE CAST(dg.updated_at AS date) END) <= 0 
+                THEN 1 
+                ELSE DATEDIFF(day, COALESCE(tr.FD_TGL_MASUK, CAST(dg.created_at AS date)), CASE WHEN tr.FD_TGL_KELUAR IS NOT NULL AND tr.FD_TGL_KELUAR != '3000-01-01' THEN tr.FD_TGL_KELUAR ELSE CAST(dg.updated_at AS date) END) 
+            END as los
+        ")
+        ->orderBy('dg.updated_at', 'desc')
+        ->paginate(15)
+        ->withQueryString();
 
         return view('pages.dashboard.rekap-pulang', [
             'getval' => $getval,
             'tglAwal' => $tglAwal,
             'tglAkhir' => $tglAkhir,
             'search' => $search,
+            'metrics' => $giziMetrics,
         ]);
     }
 

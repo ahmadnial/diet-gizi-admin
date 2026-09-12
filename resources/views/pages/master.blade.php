@@ -155,12 +155,19 @@
     </div>
   </footer>
 
+  <!-- Global Loading Overlay -->
+  <div id="globalLoadingOverlay" class="global-loading-overlay">
+    <div class="loading-card">
+      <div class="spinner-dual-ring"></div>
+      <div class="loading-title" id="loadingTitle">Memuat Data...</div>
+      <div class="loading-subtitle" id="loadingSubtitle">Mohon tunggu sebentar, sedang memproses data.</div>
+    </div>
+  </div>
 
 <!-- jQuery 2.2.0 -->
 <script src="{{ asset('src/plugins/jQuery/jQuery-2.2.0.min.js') }}"></script>
 <!-- jQuery UI 1.11.4 --> 
 <script src="{{ asset('src/dist/js/jquery.min.js') }}"></script>
-<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
 <!-- Bootstrap 3.3.6 -->
 <script src="{{ asset('src/bootstrap/js/bootstrap.min.js') }}"></script>
 <!-- Morris.js charts -->
@@ -168,7 +175,6 @@
 <script src="{{ asset('src/plugins/morris/morris.min.js') }}"></script>
 <!-- Sparkline -->
 <script src="{{ asset('src/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
-{{-- <script src="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css"></script> --}}
 <script src="{{ asset('src/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <!-- jvectormap -->
 <script src="{{ asset('src/plugins/jvectormap/jquery-jvectormap-1.2.2.min.js') }}"></script>
@@ -188,19 +194,22 @@
 <script src="{{ asset('src/plugins/fastclick/fastclick.js') }}"></script>
 <!-- AdminLTE App -->
 <script src="{{ asset('src/dist/js/app.min.js') }}"></script>
-<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-<script src="{{ asset('src/dist/js/pages/dashboard.js') }}"></script>
+
 <script>
-  $(function () {
-    $("#table1").DataTable();
-    $('#table2').DataTable({
-      "paging": true,
-      "lengthChange": false,
-      "searching": true,
-      "ordering": true,
-      "info": true,
-      "autoWidth": false
-    });
+  // Global Loading Spinner Functions
+  window.showLoading = function(title, subtitle) {
+    if (title) $('#loadingTitle').text(title);
+    if (subtitle) $('#loadingSubtitle').text(subtitle);
+    $('#globalLoadingOverlay').addClass('active');
+  };
+
+  window.hideLoading = function() {
+    $('#globalLoadingOverlay').removeClass('active');
+  };
+
+  // Auto-hide when page completes loading or restored from cache
+  window.addEventListener('pageshow', function() {
+    window.hideLoading();
   });
 </script>
 </body>

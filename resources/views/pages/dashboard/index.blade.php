@@ -104,4 +104,17 @@
         @endif
     @endforeach
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var wardPills = document.querySelectorAll('.ward-filter-pill');
+    wardPills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+            if (typeof window.showLoading === 'function') {
+                window.showLoading('Memuat Data Bangsal...', 'Mengambil data ranap live dari server EMR.');
+            }
+        });
+    });
+});
+</script>
 @endsection

@@ -1007,3 +1007,97 @@ body, .content-wrapper, .modal {
     font-weight: 500 !important;
 }
 
+/* ==========================================================================
+   MODERN LOADING OVERLAY & SPINNER
+   ========================================================================== */
+.global-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.global-loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-card {
+    background: #ffffff;
+    padding: 24px 32px;
+    border-radius: 14px;
+    box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.2), 0 10px 15px -5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 340px;
+    width: 90%;
+    border: 1px solid #e2e8f0;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.global-loading-overlay.active .loading-card {
+    transform: scale(1);
+}
+
+.spinner-dual-ring {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.spinner-dual-ring:after {
+    content: " ";
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 4px solid #e2e8f0;
+    border-color: #0d9488 transparent #0d9488 transparent;
+    animation: spinnerDualRing 1s linear infinite;
+}
+
+@keyframes spinnerDualRing {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.loading-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* Button Loading State */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+
