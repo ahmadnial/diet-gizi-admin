@@ -83,7 +83,8 @@
         }
 
         .tabel-pasien td.label {
-            width: 32%;
+            width: 35%;
+            white-space: nowrap;
         }
 
         .tabel-pasien td.titik-dua {
@@ -129,7 +130,7 @@
     @foreach ($val as $item)
         @php
             $tglLahirCetak = '-';
-            if (!empty($item['tglLahir'])) {
+            if (!empty($item['tglLahir']) && !in_array(substr($item['tglLahir'], 0, 10), ['0001-01-01', '3000-01-01', '1900-01-01'])) {
                 try {
                     $tglLahirCetak = \Carbon\Carbon::parse($item['tglLahir'])->format('d-m-Y');
                 } catch (\Exception $e) {
@@ -161,6 +162,11 @@
                     <td class="label">NO. RM</td>
                     <td class="titik-dua">:</td>
                     <td>{{ substr($item['pasienID'], -6) }}</td>
+                </tr>
+                <tr>
+                    <td class="label">TGL. LAHIR</td>
+                    <td class="titik-dua">:</td>
+                    <td>{{ $tglLahirCetak }}</td>
                 </tr>
                 <tr>
                     <td class="label">WAKTU</td>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\diet;
 use App\Models\updateDiet;
 use App\Models\isPulang;
@@ -116,6 +117,18 @@ class ProsesController extends Controller
         // Ambil data gizi spesifik kunjungan pasien
         $diet = diet::where('regID', $regID)->firstOrFail();
 
+        // Ambil tanggal lahir pasien dari master pasien SIMRS (TC_MR)
+        $tglLahir = DB::table('TC_MR')
+            ->where('FS_MR', $diet->pasienID)
+            ->value('FD_TGL_LAHIR');
+
+        if (empty($tglLahir)) {
+            $tglLahir = DB::table('TA_REGISTRASI as tr')
+                ->join('TC_MR as mr', 'tr.FS_MR', '=', 'mr.FS_MR')
+                ->where('tr.FS_KD_REG', $regID)
+                ->value('mr.FD_TGL_LAHIR');
+        }
+
         $tiketCetak = [];
 
         // Cek jika diet pagi diisi
@@ -124,6 +137,7 @@ class ProsesController extends Controller
                 'bed' => $diet->bed,
                 'nama' => $diet->nama,
                 'pasienID' => $diet->pasienID,
+                'tglLahir' => $tglLahir,
                 'regID' => $diet->regID,
                 'DPJP' => $diet->DPJP,
                 'waktu' => 'PAGI',
@@ -138,6 +152,7 @@ class ProsesController extends Controller
                 'bed' => $diet->bed,
                 'nama' => $diet->nama,
                 'pasienID' => $diet->pasienID,
+                'tglLahir' => $tglLahir,
                 'regID' => $diet->regID,
                 'DPJP' => $diet->DPJP,
                 'waktu' => 'SIANG',
@@ -152,6 +167,7 @@ class ProsesController extends Controller
                 'bed' => $diet->bed,
                 'nama' => $diet->nama,
                 'pasienID' => $diet->pasienID,
+                'tglLahir' => $tglLahir,
                 'regID' => $diet->regID,
                 'DPJP' => $diet->DPJP,
                 'waktu' => 'SORE/MALAM',
